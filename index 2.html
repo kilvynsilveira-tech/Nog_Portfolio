@@ -1,0 +1,741 @@
+PROFILE_B64=$(cat /home/claude/profile_small_b64.txt)
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NOG - Motion Designer Portfolio. Creating engaging and visually dynamic motion content." />
+  <title>NOG | Motion Designer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #1a1a1a;
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.15);
+      --text-primary: #f5f5f5;
+      --text-secondary: #888;
+      --text-muted: #555;
+      --accent: #7c5cbf;
+      --accent-bright: #9b7de8;
+      --accent-glow: rgba(124,92,191,0.15);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HEADER / NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 4px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 80px 80px;
+      gap: 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .hero-left { display: flex; flex-direction: column; gap: 24px; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      background: var(--accent-glow);
+      border: 1px solid rgba(124,92,191,0.3);
+      padding: 6px 14px;
+      border-radius: 100px;
+      width: fit-content;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .hero-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(56px, 6vw, 88px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -2px;
+      color: var(--text-primary);
+    }
+    .hero-name span { color: var(--accent-bright); }
+    .hero-description {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 420px;
+    }
+    .hero-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: 1px solid var(--border-hover);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+      background: var(--bg2);
+    }
+    .social-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+    .social-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* HERO VIDEO */
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-video-container {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-hover);
+      background: var(--bg3);
+      aspect-ratio: 1/1;
+      cursor: pointer;
+    }
+    .hero-video-container:hover .play-btn { opacity: 1; }
+    .hero-video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.6) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .hero-video-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* PROFILE SECTION */
+    .profile-section {
+      padding: 100px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .profile-avatar {
+      position: relative;
+    }
+    .profile-avatar img {
+      width: 100%;
+      border-radius: 20px;
+      display: block;
+      border: 1px solid var(--border-hover);
+    }
+    .profile-avatar-glow {
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 70%);
+      z-index: -1;
+      border-radius: 40px;
+    }
+    .profile-info { display: flex; flex-direction: column; gap: 20px; }
+    .profile-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+    }
+    .profile-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: var(--text-primary);
+    }
+    .profile-bio {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      max-width: 560px;
+    }
+    .tools-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tool-chip {
+      padding: 6px 14px;
+      border: 1px solid var(--border-hover);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg2);
+      transition: all 0.2s;
+    }
+    .tool-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent-bright);
+      background: var(--accent-glow);
+    }
+
+    /* WORK SECTION */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 60px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .work-section {
+      padding: 60px 80px 120px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .work-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      cursor: pointer;
+      transition: all 0.3s;
+      aspect-ratio: 16/9;
+    }
+    .work-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .work-card video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .work-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.2) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .work-card:hover .work-card-overlay { opacity: 1; }
+    .work-card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .work-card-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+    }
+    .play-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(124,92,191,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.3s;
+    }
+    .work-card:hover .play-btn { opacity: 1; }
+    .play-btn svg { width: 22px; height: 22px; margin-left: 3px; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-inner {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .modal-info {}
+    .modal-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+    }
+    .modal-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .modal-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 500px;
+    }
+    .modal-close {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hover);
+      background: var(--bg2);
+      color: var(--text-secondary);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { color: var(--text-primary); border-color: var(--accent); }
+    .modal-video {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border-hover);
+      display: block;
+      max-height: 60vh;
+      background: #000;
+    }
+    .modal-meta {
+      display: flex;
+      gap: 20px;
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .meta-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .meta-value {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    footer .foot-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+    }
+    footer .foot-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+      .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+      .hero-right { order: -1; }
+      .hero-video-container { max-width: 320px; margin: 0 auto; }
+      .profile-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+      .profile-avatar { max-width: 220px; }
+      .work-section { padding: 40px 24px 80px; }
+      .work-grid { grid-template-columns: 1fr; }
+      footer { padding: 32px 24px; flex-direction: column; gap: 12px; text-align: center; }
+      .modal-backdrop { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">NOG</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+  </div>
+</nav>
+
+<!-- HERO SHOWREEL -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Available for work</span>
+    <h1 class="hero-name">Motion<br/><span>Designer</span></h1>
+    <p class="hero-description">
+      My name is Kilvy Nogueira, but you can call me <strong style="color:var(--text-primary)">Nog</strong>.
+      I'm a motion designer with over 6 years of experience, specializing in creating
+      engaging and visually dynamic content.
+    </p>
+    <div class="hero-social">
+      <!-- YouTube -->
+      <a class="social-btn" href="https://www.youtube.com/@kilflax/videos" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        YouTube
+      </a>
+      <!-- Instagram -->
+      <a class="social-btn" href="https://www.instagram.com/nog.3d/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+      <!-- TikTok -->
+      <a class="social-btn" href="https://www.tiktok.com/@nog_3d" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>
+        TikTok
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-video-container" onclick="openModal('showreel')">
+      <video src="videos/showreel.mp4" autoplay muted loop playsinline></video>
+      <div class="hero-video-overlay"></div>
+      <div class="hero-video-label">Last SaaS Project</div>
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / PROFILE -->
+<section class="profile-section" id="about">
+  <div class="profile-avatar">
+    <div class="profile-avatar-glow"></div>
+    <img src="img/perfil.jpg" alt="Nog - Motion Designer" />
+  </div>
+  <div class="profile-info">
+    <span class="profile-label">About me</span>
+    <h2 class="profile-name">NOG</h2>
+    <p class="profile-bio">
+      My name is Kilvy Nogueira, but you can call me Nog. I'm a motion designer
+      with over 6 years of experience, specializing in creating engaging and
+      visually dynamic content. From brand animations to social media content,
+      I bring stories to life through movement and visual storytelling.
+      If you're interested, let's connect and discuss how I can bring value
+      to your projects.
+    </p>
+    <p class="tools-label">My tools</p>
+    <div class="tools-grid">
+      <span class="tool-chip">After Effects</span>
+      <span class="tool-chip">Cinema 4D</span>
+      <span class="tool-chip">Premiere Pro</span>
+      <span class="tool-chip">Blender</span>
+      <span class="tool-chip">DaVinci Resolve</span>
+      <span class="tool-chip">Illustrator</span>
+      <span class="tool-chip">Photoshop</span>
+    </div>
+  </div>
+</section>
+
+<!-- MY WORK -->
+<section class="work-section" id="work">
+  <div class="section-header">
+    <h2 class="section-title">My Work</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="work-grid">
+
+    <!-- Card 1: Fair Trade Music Lyric -->
+    <div class="work-card" onclick="openModal('fair-trade-music-lyric')" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause()">
+  <video src="videos/video2.mp4" muted loop playsinline></video>
+      <video src="videos/video2.mp4" muted loop playsinline></video>
+     <div class="work-card-overlay">
+        <div class="work-card-title">Fair Trade Music Lyric</div>
+        <div class="work-card-tag">Brand Animation · Motion Design</div>
+      </div>
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+
+    <!-- Card 2: Dynamic apple style reel -->
+    <div class="work-card" onclick="openModal('dev')" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause()">
+      <video src="videos/video1.mp4" muted loop playsinline></video>
+        <div class="work-card-overlay">
+        <div class="work-card-title">Dynamic apple style</div>
+        <div class="work-card-tag">Apple style · SFX · Motion</div>
+      </div>
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+
+    <!-- Card 3: Looksmaxing video -->
+    <div class="work-card" onclick="openModal('Looksmaxing')" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause()">
+      <video src="videos/video4.mp4" muted loop playsinline></video>
+            <div class="work-card-overlay">
+        <div class="work-card-title">Looksmaxing video </div>
+        <div class="work-card-tag">Clean visuals · Apple style animation</div>
+      </div>
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+
+    <!-- Card 4: Gary Vee Dynamic Short  -->
+    <div class="work-card" onclick="openModal('gary-vee')" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause()">
+      <video src="videos/video3.mp4" muted loop playsinline></video>
+           <div class="work-card-overlay">
+        <div class="work-card-title">Gary Vee Project</div>
+        <div class="work-card-tag">Content Creation · Social Media</div>
+      </div>
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="foot-name">NOG</span>
+  <span class="foot-copy">© 2024 Kilvy Nogueira · Motion Designer</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal" onclick="handleBackdropClick(event)">
+  <div class="modal-inner" id="modal-inner">
+    <div class="modal-header">
+      <div class="modal-info">
+        <div class="modal-tag" id="modal-tag"></div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-desc" id="modal-desc"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <video class="modal-video" id="modal-video" controls playsinline></video>
+    <div class="modal-meta" id="modal-meta"></div>
+  </div>
+</div>
+
+<script>
+const videos = {
+    'showreel': {
+      title: 'Last SaaS Project',
+      tag: 'Product Showcase · UI Motion',
+      desc: 'A showcase of the latest SaaS product launch, highlighting key features and interactions through clean, modern motion design. The animation focuses on guiding the eye through the product\'s value proposition with smooth, purposeful transitions.',
+      src: 'videos/showreel.mp4',
+      style: 'UI Motion Design',
+      type: 'Product Showcase',
+      goal: 'Feature Highlight'
+    },
+    'fair-trade-music-lyric': {
+      title: 'Fair Trade',
+      tag: 'Brand Animation · Motion Design',
+      desc: 'A dynamic brand animation crafted to communicate the values of fair trade through fluid motion and bold visual storytelling. The piece combines typography animation with smooth transitions to create an engaging narrative.',
+      src: 'videos/video2.mp4',
+      style: 'Kinetic Typography',
+      type: 'Brand Video',
+      goal: 'Brand Awareness'
+    },
+    'dev': {
+      title: 'Dynamic Edit',
+      tag: 'Video Edit · SFX · Motion',
+      desc: 'A high-energy video edit featuring precise sound design synchronization and dynamic visual transitions. Every cut is intentional, creating a rhythm that keeps the viewer engaged from first frame to last.',
+      src: 'videos/video1.mp4',
+      style: 'Dynamic Editing',
+      type: 'Social Media Content',
+      goal: 'Engagement & Virality'
+    },
+    'Looksmaxing': {
+      title: 'Looksmaxing',
+      tag: 'Showreel · Creative Direction',
+      desc: 'A curated sample reel showcasing versatility across different motion design styles. From clean corporate animations to more expressive creative pieces, this reel demonstrates range and technical skill.',
+      src: 'videos/video4.mp4',
+      style: 'Mixed Motion Styles',
+      type: 'Portfolio Reel',
+      goal: 'Showcase Range'
+    },
+    'gary-vee': {
+      title: 'Gary Vee Project',
+      tag: 'Content Creation · Social Media',
+      desc: 'A social media content piece created in the style of high-impact motivational content. Fast-paced editing, bold captions, and strategic visual emphasis work together to maximize message retention.',
+      src: 'videos/video3.mp4',
+      style: 'Fast-Paced Social Edit',
+      type: 'Social Media Content',
+      goal: 'Reach & Engagement'
+    }
+  };
+
+  function openModal(id) {
+    const v = videos[id];
+    document.getElementById('modal-tag').textContent = v.tag;
+    document.getElementById('modal-title').textContent = v.title;
+    document.getElementById('modal-desc').textContent = v.desc;
+    const vid = document.getElementById('modal-video');
+    vid.src = v.src;
+    vid.play();
+    document.getElementById('modal-meta').innerHTML =`
+      <div class="meta-item"><span class="meta-label">Style</span><span class="meta-value">${v.style}</span></div>
+      <div class="meta-item"><span class="meta-label">Type</span><span class="meta-value">${v.type}</span></div>
+      <div class="meta-item"><span class="meta-label">Goal</span><span class="meta-value">${v.goal}</span></div>
+    `;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.getElementById('modal-video').pause();
+    document.getElementById('modal-video').src = '';
+    document.body.style.overflow = '';
+  }
+
+  function handleBackdropClick(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>
